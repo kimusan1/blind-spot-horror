@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050908">
+<meta name="description" content="폐쇄된 혜원병원. 네 대의 CCTV를 지켜보며 오전 6시까지 살아남으세요.">
+<title>사각지대 — BLIND SPOT</title>
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="assets/title.jpg" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body data-mode="menu">
+<svg id="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 4.5a10 10 0 0 1 0 15"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M10 4v6H4m10-6v6h6m0 4h-6v6M4 14h6v6"/></symbol>
+<symbol id="headphones" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 1 1 18 0v4M3 14q0-1 2-1h2v8H5q-2 0-2-2zM21 14q0-1-2-1h-2v8h2q2 0 2-2z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3v18l15-9z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16m8 0V4" stroke-width="3.5"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M3 20v-4m5 4v-8m5 8V8m5 12V4" stroke-width="3"/></symbol>
+</svg>
+<div id="world" aria-hidden="true">
+ <div id="hall" class="layer"></div>
+ <div id="monitor" class="layer" hidden><div id="frame"><div id="scene" class="layer"></div><img id="ghost" src="assets/apparition.png" alt="" hidden></div></div>
+ <div id="entry" class="layer" hidden></div>
+ <div id="intrusion" class="layer" hidden><img src="assets/apparition.png" alt="" hidden></div>
+ <div id="shade" class="layer"></div>
+ <div id="danger" class="layer"></div>
+ <div id="shock" class="layer" hidden></div>
+ <div id="flash" class="layer"></div>
+</div>
+<div class="corners layer" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header>
+ <div class="osd"><b class="rec"><i></i>REC</b><time id="clock">03:00:00</time></div>
+ <div class="tools">
+  <button class="icon" id="audio" aria-label="소리 끄기"><svg><use href="#sound"/></svg></button>
+  <button class="icon" id="full" aria-label="전체 화면"><svg><use href="#expand"/></svg></button>
+  <button class="icon" id="pauseGame" aria-label="일시 정지" hidden><svg><use href="#pause"/></svg></button>
+ </div>
+</header>
+<main id="menu">
+ <h1><img src="assets/logo.jpg" alt="사각지대"><span>BLIND SPOT</span></h1>
+ <div class="actions">
+ <button id="start" class="primary"><svg><use href="#play"/></svg>게임 시작</button>
+ <button id="help"><svg><use href="#book"/></svg>플레이 방법</button>
+ </div>
+</main>
+<footer id="foot">
+ <span><svg><use href="#headphones"/></svg>헤드폰 착용 권장</span>
+ <span class="osd"><svg><use href="#bars"/></svg>CAM 04</span>
+</footer>
+<section id="game" aria-label="감시 화면" hidden>
+ <div id="location" class="osd"></div>
+ <div id="stats"><div>공포 <span id="level"></span></div><div class="meter"><i id="fear"></i></div></div>
+ <div id="callout" aria-live="polite"></div>
+ <div id="console">
+  <nav id="cams" aria-label="카메라 선택"></nav>
+  <button id="snap" class="primary"><svg><use href="#camera"/></svg>촬영 <kbd>SPACE</kbd></button>
+ </div>
+ <div id="doorPanel" hidden>
+  <p>경비실 문을 막아!</p><div id="deadline" class="meter"><i></i></div>
+  <button id="hold" class="primary">길게 눌러 버티기 <kbd>SPACE</kbd></button>
+ </div>
+</section>
+<dialog id="manual">
+ <button class="close icon" aria-label="닫기"><svg><use href="#close"/></svg></button>
+ <small>HYEWON HOSPITAL &nbsp; / &nbsp; 03:00 — 06:00</small>
+ <h2>야간 근무 수칙</h2>
+ <p>혜원병원은 9년 전에 폐쇄됐다.<br>이 건물 안에 사람은 당신뿐이다.</p>
+ <ol>
+  <li>오전 <strong>6시</strong>까지 네 대의 CCTV를 감시한다. 카메라 버튼이나 <strong>숫자 1–4</strong>로 전환한다.</li>
+  <li>형체가 보이면 <strong>촬영</strong> 또는 <strong>스페이스바</strong>로 쫓아낸다. 늦거나 빈 방을 찍으면 공포가 오른다. <strong>100%</strong>에 도달하면 끝이다.</li>
+  <li>누군가 문을 두드리면 <strong>버티기</strong> 버튼이나 <strong>스페이스바를 계속 누른다.</strong> 빨간 막대가 사라지기 전에 문을 막아야 한다.</li>
+ </ol>
+ <p class="warning">갑작스러운 공포 장면과 큰 소리, 화면 깜빡임이 있습니다.</p>
+ <button id="begin" class="primary"><svg><use href="#play"/></svg>근무 시작</button>
+ <button id="gotIt" class="primary" hidden>확인</button>
+</dialog>
+<dialog id="paused">
+ <small>RECORDING PAUSED</small><h2>일시 정지</h2>
+ <p>형체가 보이면 촬영하고, 문을 두드리면<br>버티기 버튼을 길게 누르세요.</p>
+ <button id="resume" class="primary">계속하기</button><button class="back">처음으로</button>
+</dialog>
+<dialog id="result">
+ <small id="ending"></small><h2 id="outcome"></h2>
+ <p id="reason"></p><p id="record"></p>
+ <button id="retry" class="primary">다시 시작</button><button class="back">처음으로</button>
+</dialog>
+<div id="lines" class="layer"></div><canvas id="noise" class="layer" aria-hidden="true"></canvas>
+</body>
+</html>
